@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Annuaire des commerciaux</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            color: #222;
+        }
+        form {
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 70%;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 14px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .secteur {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Annuaire des commerciaux</h1>
+
+    <!-- method="GET" : la recherche apparaît dans l'adresse (ex: ?secteur=assurance) -->
+    <form method="GET">
+        <input type="text" name="secteur" placeholder="Rechercher par secteur..."
+               value="{{ secteur_recherche }}">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% if commerciaux|length == 0 %}
+        <p>Aucun commercial trouvé pour ce secteur.</p>
+    {% else %}
+        <ul>
+        {% for commercial in commerciaux %}
+            <li>
+                <a href="{{ url_for('fiche_commercial', commercial_id=commercial['id']) }}">
+                    {{ commercial["nom"] }}
+                </a>
+                <div class="secteur">{{ commercial["secteur"] }}</div>
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

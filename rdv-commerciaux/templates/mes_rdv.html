@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes rendez-vous</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            color: #222;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 14px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .secteur {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mes rendez-vous</h1>
+
+    {% if rdvs|length == 0 %}
+        <p>Vous n'avez aucun rendez-vous réservé pour le moment.</p>
+        <p><a href="{{ url_for('annuaire') }}">Parcourir l'annuaire des commerciaux</a></p>
+    {% else %}
+        <ul>
+        {% for rdv in rdvs %}
+            <li>
+                <strong>{{ rdv["date"] }} à {{ rdv["heure"] }}</strong><br>
+                avec {{ rdv["nom_commercial"] }}
+                <div class="secteur">{{ rdv["secteur_commercial"] }}</div>
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

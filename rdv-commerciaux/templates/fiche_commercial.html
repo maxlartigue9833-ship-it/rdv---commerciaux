@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ commercial["nom"] }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            color: #222;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ commercial["nom"] }}</h1>
+    <p>Secteur : {{ commercial["secteur"] }}</p>
+
+    <h2>Créneaux disponibles</h2>
+    {% if creneaux|length == 0 %}
+        <p>Aucun créneau disponible pour le moment.</p>
+    {% else %}
+        <ul>
+        {% for creneau in creneaux %}
+            <li>
+                <span>{{ creneau["date"] }} à {{ creneau["heure"] }}</span>
+                <!-- Chaque créneau a son propre petit formulaire de réservation -->
+                <form method="POST" action="{{ url_for('reserver', creneau_id=creneau['id']) }}">
+                    <button type="submit">Réserver</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

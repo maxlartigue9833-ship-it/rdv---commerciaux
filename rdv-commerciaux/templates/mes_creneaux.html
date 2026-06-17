@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes créneaux</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 60px auto;
+            color: #222;
+        }
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .libre {
+            color: #16a34a;
+        }
+        .pris {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <h1>Agenda de {{ commercial["nom"] }}</h1>
+    <p>Secteur : {{ commercial["secteur"] }}</p>
+
+    <h2>Ajouter un créneau</h2>
+    <form method="POST">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="heure">Heure</label>
+        <input type="time" id="heure" name="heure" required>
+
+        <button type="submit">Ajouter ce créneau</button>
+    </form>
+
+    <h2>Mes créneaux</h2>
+    {% if creneaux|length == 0 %}
+        <p>Aucun créneau pour l'instant.</p>
+    {% else %}
+        <ul>
+        {% for creneau in creneaux %}
+            <li>
+                {{ creneau["date"] }} à {{ creneau["heure"] }}
+                {% if creneau["reserve"] == 1 %}
+                    <span class="pris">— réservé</span>
+                {% else %}
+                    <span class="libre">— libre</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
